@@ -1,3 +1,35 @@
+# Census Income Classifier API (FastAPI + CI/CD)
+
+* **GitHub repository:** https://github.com/Khavion/census-fastapi
+* **Live API (Render, free tier; the first request after idle can take ~50 s):** https://census-fastapi-7wsh.onrender.com
+* **Interactive docs:** https://census-fastapi-7wsh.onrender.com/docs
+* **Model card:** [model_card.md](model_card.md)
+* **Slice performance:** [slice_output.txt](slice_output.txt)
+
+## Screenshots
+
+| Rubric item | File |
+| --- | --- |
+| Continuous integration (GitHub Actions: flake8 + pytest passing) | [screenshots/continuous_integration.png](screenshots/continuous_integration.png) |
+| FastAPI example in the docs | [screenshots/example.png](screenshots/example.png) |
+| Continuous deployment (Render auto-deploys after CI checks pass) | [screenshots/continuous_deployment.png](screenshots/continuous_deployment.png) |
+| Live GET on the deployed API | [screenshots/live_get.png](screenshots/live_get.png) |
+| Live POST with `live_post.py` (result + status code) | [screenshots/live_post.png](screenshots/live_post.png) |
+
+## Quick start
+
+```bash
+pip install -r requirements.txt && pip install -e .
+python starter/train_model.py          # trains the model, writes model/ and slice_output.txt
+pytest -v && flake8 .                  # 10 tests + lint
+uvicorn main:app --reload              # local API at http://127.0.0.1:8000
+python live_post.py                    # POST one record to the live API
+```
+
+---
+
+## Original project instructions
+
 Working in a command line environment is recommended for ease of use with git and dvc. If on Windows, WSL1 or 2 is recommended.
 
 The repository root is the project root. Run installation, tests, DVC, and deployment commands from here. `requirements.txt`, `setup.py`, `main.py`, `sanitycheck.py`, and `data/census.csv` are at the root. `starter/` contains the Python package; for example, import `process_data` with `from starter.ml.data import process_data`.

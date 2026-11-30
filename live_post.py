@@ -5,7 +5,7 @@ import sys
 import requests
 
 URL = os.environ.get(
-    "API_URL", "https://census-salary-api.onrender.com"
+    "API_URL", "https://census-fastapi-7wsh.onrender.com"
 ).rstrip("/")
 
 record = {
