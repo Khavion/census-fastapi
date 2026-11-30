@@ -182,6 +182,11 @@ tmp/
 
 # Screenshots (unless specifically needed)
 screenshots/*.png
+!screenshots/continuous_integration.png
+!screenshots/continuous_deployment.png
+!screenshots/example.png
+!screenshots/live_get.png
+!screenshots/live_post.png
 screenshots/*.jpg
 screenshots/*.jpeg
 !screenshots/.gitkeep
