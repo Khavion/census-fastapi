@@ -114,6 +114,8 @@ dmypy.json
 # fitted preprocessing artifacts required for inference (see README # Model).
 *.pkl
 *.joblib
+# Keep the final trained artifacts so the API and CI can load them.
+!model/*.joblib
 *.h5
 *.hdf5
 *.model
