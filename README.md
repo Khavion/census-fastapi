@@ -12,9 +12,15 @@
 | --- | --- |
 | Continuous integration (GitHub Actions: flake8 + pytest passing) | [screenshots/continuous_integration.png](screenshots/continuous_integration.png) |
 | FastAPI example in the docs | [screenshots/example.png](screenshots/example.png) |
-| Continuous deployment (Render auto-deploys after CI checks pass) | [screenshots/continuous_deployment.png](screenshots/continuous_deployment.png) |
-| Live GET on the deployed API | [screenshots/live_get.png](screenshots/live_get.png) |
+| Continuous deployment: Render Auto-Deploy set to "After CI Checks Pass" | [screenshots/continuous_deployment.png](screenshots/continuous_deployment.png) |
+| Continuous deployment: Render builds and deploys from `Khavion/census-fastapi`, branch `main` | [screenshots/cd_render_branch.png](screenshots/cd_render_branch.png) |
+| Continuous deployment: `main` is protected (pull request required, `test` CI check must pass and be up to date) | [screenshots/branch_protection.png](screenshots/branch_protection.png) |
+| Live GET in a browser: `GET https://census-fastapi-7wsh.onrender.com/` returns 200 and the greeting | [screenshots/live_get.png](screenshots/live_get.png) |
 | Live POST with `live_post.py` (result + status code) | [screenshots/live_post.png](screenshots/live_post.png) |
+
+## Release path
+
+Changes reach production only through a pull request into `main`. The `test` job in `.github/workflows/ci-cd.yml` (flake8 + pytest) is a required status check on `main`, and Render's Auto-Deploy waits for CI checks to pass on the new `main` commit before it builds and deploys.
 
 ## Quick start
 

@@ -187,6 +187,8 @@ screenshots/*.png
 !screenshots/example.png
 !screenshots/live_get.png
 !screenshots/live_post.png
+!screenshots/cd_render_branch.png
+!screenshots/branch_protection.png
 screenshots/*.jpg
 screenshots/*.jpeg
 !screenshots/.gitkeep
