@@ -1,0 +1,20 @@
+name: Live API check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install requests
+        run: pip install requests==2.32.5
+      - name: Live GET
+        run: |
+          curl -s --retry 5 --retry-delay 15 -w "\nStatus code: %{http_code}\n" https://census-fastapi-7wsh.onrender.com/
+      - name: Live POST with live_post.py
+        run: python live_post.py
